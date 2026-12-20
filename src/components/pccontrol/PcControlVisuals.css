@@ -1,0 +1,639 @@
+.pcv-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: rgba(15, 16, 20, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  color: #f4f4f5;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.pcv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  min-width: 0;
+}
+
+.pcv-dots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pcv-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  display: block;
+}
+
+.pcv-title {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #a1a1aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcv-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.pcv-badge.online {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.38);
+  color: #6ee7b7;
+}
+
+/* Beat 1: Animated Topology */
+.pcv-topo-stage {
+  padding: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pcv-topo-svg {
+  width: 100%;
+  height: auto;
+  max-height: 270px;
+  display: block;
+}
+
+.pt-edge {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1.6;
+  transition: stroke 220ms ease, stroke-width 220ms ease;
+}
+
+.pt-edge.udp {
+  stroke-dasharray: 5 4;
+}
+
+.pt-edge.active {
+  stroke: #34d399;
+  stroke-width: 2.5;
+}
+
+.pt-edge.udp.active {
+  stroke: #fbbf24;
+  stroke-width: 2.5;
+}
+
+.pt-packet {
+  fill: #34d399;
+}
+
+.pt-packet.amber {
+  fill: #fbbf24;
+}
+
+.pt-edge-lbl {
+  fill: #71717a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.pt-edge-lbl.amber {
+  fill: #fbbf24;
+}
+
+.pt-lan-box {
+  fill: rgba(255, 255, 255, 0.02);
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 1;
+  stroke-dasharray: 5 4;
+}
+
+.pt-lan-lbl {
+  fill: #71717a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 8.2px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pt-node rect {
+  fill: rgba(22, 24, 30, 0.96);
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1.3;
+  transition: fill 220ms ease, stroke 220ms ease, stroke-width 220ms ease;
+}
+
+.pt-node.active rect {
+  stroke: #34d399;
+  stroke-width: 2;
+  fill: rgba(16, 185, 129, 0.12);
+}
+
+.pt-node.bridge.active rect {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
+.pt-node.pc.online rect {
+  stroke: #34d399;
+  fill: rgba(16, 185, 129, 0.16);
+}
+
+.pt-node-title {
+  fill: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.pt-node.bridge.active .pt-node-title {
+  fill: #000000;
+}
+
+.pt-node-sub {
+  fill: #a1a1aa;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 9.2px;
+}
+
+.pt-node.bridge.active .pt-node-sub {
+  fill: rgba(0, 0, 0, 0.65);
+}
+
+.pt-node.pc.online .pt-node-sub {
+  fill: #6ee7b7;
+}
+
+.pt-led {
+  fill: #34d399;
+  opacity: 0.85;
+}
+
+.pt-led.pulse {
+  fill: #fbbf24;
+  animation: ledFlash 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes ledFlash {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+.pcv-stage-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  height: 44px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.pcv-packet-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pcv-stage-caption {
+  min-width: 0;
+  flex: 1;
+  font-size: 0.78rem;
+  color: #d4d4d8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcv-metrics-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.pcv-metric {
+  padding: 13px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pcv-metric:first-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pcv-metric strong {
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.pcv-metric span {
+  font-size: 0.76rem;
+  color: #a1a1aa;
+}
+
+/* Beat 2: Live Hardware Telemetry Micro-Animation */
+.pcv-telem-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pcv-telem-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pcv-status-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.pcv-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d4d4d8;
+}
+
+.pcv-chip.online {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.32);
+  color: #6ee7b7;
+}
+
+.pcv-rate-group {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.pcv-rate-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: #a1a1aa;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.pcv-rate-pill.active {
+  background: #ffffff;
+  color: #000000;
+}
+
+.pcv-gauge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pcv-gauge-card {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pcv-g-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #a1a1aa;
+}
+
+.pcv-g-head strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+
+.pcv-g-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.pcv-g-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pcv-g-fill.emerald { background: #34d399; }
+.pcv-g-fill.white { background: #ffffff; }
+.pcv-g-fill.cyan { background: #38bdf8; }
+
+.pcv-g-src {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  color: #71717a;
+}
+
+.pcv-live-log {
+  height: 40px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.pcv-log-row {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: #d4d4d8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcv-log-row span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcv-log-tag {
+  color: #6ee7b7;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Beat 3: 24/7 Resilience Pillars */
+.pcv-pillars-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pcv-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 260ms ease, background-color 260ms ease, transform 260ms ease;
+}
+
+.pcv-pillar.active {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.48);
+  transform: translateX(4px);
+}
+
+.pcv-pillar-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e4e4e7;
+  flex-shrink: 0;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.pcv-pillar.active .pcv-pillar-num {
+  background: #34d399;
+  color: #000000;
+}
+
+.pcv-pillar-content {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pcv-pillar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pcv-pillar-head h4 {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.pcv-pillar-head code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #6ee7b7;
+}
+
+.pcv-pillar-content p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #a1a1aa;
+}
+
+.pcv-tier-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pcv-tier-chip {
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.pcv-tier-chip:last-child {
+  border-right: none;
+}
+
+.pcv-tier-chip strong {
+  font-size: 0.82rem;
+  color: #ffffff;
+}
+
+.pcv-tier-chip span {
+  font-size: 0.69rem;
+  color: #a1a1aa;
+}
+
+@media (max-width: 680px) {
+  .pcv-metrics-bar,
+  .pcv-gauge-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pcv-metric:first-child {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .pcv-tier-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .pcv-topbar {
+    padding: 11px 12px;
+    gap: 8px;
+  }
+
+  .pcv-dots {
+    display: none;
+  }
+
+  .pcv-title {
+    font-size: 0.72rem;
+  }
+
+  .pcv-badge {
+    font-size: 0.64rem;
+    padding: 3px 8px;
+  }
+
+  .pcv-topo-stage {
+    padding: 12px 10px 0;
+  }
+
+  .pcv-stage-bar {
+    padding: 0 10px;
+    gap: 8px;
+    height: 40px;
+  }
+
+  .pcv-packet-pill {
+    font-size: 0.65rem;
+    padding: 2px 7px;
+  }
+
+  .pcv-stage-caption {
+    font-size: 0.72rem;
+  }
+
+  .pcv-metric {
+    padding: 11px 14px;
+  }
+
+  .pcv-telem-body {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .pcv-chip {
+    font-size: 0.68rem;
+    padding: 4px 8px;
+  }
+
+  .pcv-gauge-card {
+    padding: 11px 12px;
+  }
+
+  .pcv-live-log {
+    padding: 0 10px;
+  }
+
+  .pcv-log-row {
+    font-size: 0.68rem;
+  }
+
+  .pcv-pillars-body {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .pcv-pillar {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .pcv-pillar.active {
+    transform: none;
+  }
+
+  .pcv-pillar-head h4 {
+    font-size: 0.88rem;
+  }
+
+  .pcv-pillar-head code {
+    font-size: 0.66rem;
+    padding: 2px 6px;
+  }
+
+  .pcv-pillar-content p {
+    font-size: 0.78rem;
+  }
+}

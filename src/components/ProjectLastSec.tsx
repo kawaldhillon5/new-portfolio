@@ -1,3 +1,4 @@
+import type { ComponentType } from 'react';
 import { useViewport } from '../hooks/ViewPort';
 import * as AllIcons from './svgs';
 
@@ -10,7 +11,7 @@ export const ProjectLastSec = ({techStack, projectName}:{techStack:{name:string,
         <div>Technologies Used</div>
         <div className={`last-sec-list ${isMobile && "mobile"}`}>{
             techStack.map((item)=>(
-                <ListItem name={item.name} link={item.link} projectName={projectName}/>   
+                <ListItem key={item.name} name={item.name} link={item.link} projectName={projectName}/>   
             ))
         }</div>
        </div>
@@ -20,7 +21,9 @@ export const ProjectLastSec = ({techStack, projectName}:{techStack:{name:string,
 const ListItem = (item:{name:string, link:string, projectName: string})=>{
     
     const iconComponentName = `${item.name.replace(/[\s.]+/g, '')}Icon`;
-    const IconComponent = (AllIcons as any)[iconComponentName] || AllIcons.DefaultIcon;
+    const IconComponent =
+      (AllIcons as Record<string, ComponentType<{ size?: number }>>)[iconComponentName] ||
+      AllIcons.DefaultIcon;
 
     return (
         <div className={`last-sec-item ${item.projectName}`}>

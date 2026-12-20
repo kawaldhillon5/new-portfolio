@@ -1,0 +1,212 @@
+.track-content.pc-control {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding-top: 48px;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 85%, rgba(16, 185, 129, 0.14) 0%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(ellipse 55% 35% at 50% 25%, rgba(148, 163, 184, 0.08) 0%, rgba(0, 0, 0, 0) 70%),
+    #000000;
+}
+
+.card-badge.pc-online {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #6ee7b7;
+}
+
+/* Topology Flow */
+.topology-flow {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.topo-node {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+}
+
+.topo-node.bridge {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.topo-node.bridge .topo-tag,
+.topo-node.bridge span {
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.topo-node.hardware {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.topo-node.linux {
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.topo-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #a1a1aa;
+}
+
+.topo-node strong {
+  font-size: 0.96rem;
+}
+
+.topo-node span {
+  font-size: 0.8rem;
+  color: #a1a1aa;
+}
+
+.topo-link,
+.topo-split-links {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.topo-split-links {
+  justify-content: space-around;
+}
+
+.topo-proto {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: #6ee7b7;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+.topo-bottom-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Telemetry Dashboard Mock */
+.telemetry-mock {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.telemetry-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.status-chip {
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #d4d4d8;
+}
+
+.status-chip.online {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.telemetry-gauges {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gauge-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gauge-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  color: #d4d4d8;
+}
+
+.gauge-head strong {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: #ffffff;
+}
+
+.gauge-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.gauge-fill.accent {
+  background: #34d399;
+}
+
+.gauge-src {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: #71717a;
+}
+
+.telemetry-log {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.telemetry-log span {
+  color: #6ee7b7;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .topo-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}

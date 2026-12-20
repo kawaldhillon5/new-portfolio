@@ -1,45 +1,70 @@
-.track-content.tictactoe{
+.track-content.tictactoe {
+  position: relative;
   width: 100%;
+  overflow-x: clip;
   display: flex;
   align-items: center;
-  gap: 100px;
+  gap: 56px;
+  padding-top: 48px;
   flex-direction: column;
-  background: radial-gradient(
-    circle at bottom,
-     rgb(70, 153, 77) 20%, 
-     rgb(0, 0, 0) 95%
-  );
+  background:
+    radial-gradient(ellipse 68% 45% at 50% 82%, rgba(16, 185, 129, 0.11) 0%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(ellipse 52% 35% at 50% 24%, rgba(148, 163, 184, 0.06) 0%, rgba(0, 0, 0, 0) 70%),
+    #000000;
 }
 
-.track-content-section.tictactoe{
-  width: 80%;
+.ttt-row {
+  position: relative;
+  z-index: 1;
+  width: min(94%, 1340px);
+  min-height: 92vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  padding: 36px 0;
+  box-sizing: border-box;
+}
+
+.ttt-row.flip {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+}
+
+.ttt-row.mobile,
+.ttt-row.flip.mobile {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: auto;
+  width: 92%;
+  padding: 44px 0;
+  gap: 28px;
+}
+
+.ttt-phones-pair {
   display: flex;
-  gap: 10%;
   align-items: center;
   justify-content: center;
+  gap: clamp(16px, 2.5vw, 32px);
+  min-width: 0;
+  max-width: 100%;
+  will-change: transform, opacity;
 }
 
-.track-content-section.tictactoe.mobile{
+@media (max-width: 420px) {
+  .ttt-phones-pair .video-div {
+    transform: scale(0.86);
+    transform-origin: center center;
+    margin: -42px 0;
+  }
+}
+
+.ttt-phones-pair.mobile {
   flex-direction: column;
-  width: 100%;
-  gap: 10px;
-  justify-content: flex-start;
+  gap: 20px;
 }
 
-.phone-video.tictactoe{
-  right: 11px;
-  top: 12px;
+.phone-video.tictactoe {
+  right: 10px;
+  top: 11px;
   position: absolute;
-  border-radius: 40px;
-}
-
-.last-sec-item.tictactoe:hover{
-  background-color: rgba(22, 122, 22, 0.63);
-}
-
-.text-top-left.tictactoe>h5,
-.text-bottom-right.tictactoe>h5,
-.text-top-left.tictactoe>h2,
-.text-bottom-right.tictactoe>h2{
-  text-align: center;
+  border-radius: 36px;
 }

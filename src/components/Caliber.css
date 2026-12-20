@@ -1,75 +1,69 @@
-.video-hero{
-  border-radius: 10px;
+.track-content.caliber {
+  position: relative;
+  width: 100%;
+  overflow-x: clip;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 48px;
+  padding-top: 48px;
+  background:
+    radial-gradient(ellipse 68% 45% at 50% 82%, rgba(255, 255, 255, 0.08) 0%, rgba(0, 0, 0, 0) 70%),
+    radial-gradient(ellipse 52% 35% at 50% 24%, rgba(148, 163, 184, 0.07) 0%, rgba(0, 0, 0, 0) 70%),
+    #000000;
 }
 
-.text-top-left,.text-bottom-right{
-  color: white;
-  font-size: 40px;
+.caliber-row {
+  position: relative;
+  z-index: 1;
+  width: min(90%, 1180px);
+  min-height: 92vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: center;
+  padding: 40px 0;
+  box-sizing: border-box;
 }
 
-.text-top-left>h5,.text-bottom-right>h5{
-  font-weight: 500;
-  text-align: center;
-  opacity: 60%;
+.caliber-row.mobile {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: auto;
+  width: 92%;
+  padding: 48px 0;
+  gap: 28px;
 }
 
-.text-top-left>h5,.text-bottom-right>h5,.text-top-left>h2,.text-bottom-right>h2{
-  margin: 0%;
+.caliber-phone-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  will-change: transform, opacity;
 }
 
-.text-top-left.mobile,.text-bottom-right.mobile{
-  font-size: 20px;
+@media (max-width: 420px) {
+  .caliber-phone-stage .video-div {
+    transform: scale(0.84);
+    transform-origin: center center;
+    margin: -58px 0;
+  }
 }
 
-.phone-svg-div{
+.phone-svg-div {
   position: relative;
   z-index: 1;
 }
 
-.phone-video{
+.phone-video {
   right: 11px;
   top: 12px;
   position: absolute;
   border-radius: 40px;
 }
 
-.track-content-section.caliber{
-  width: 80%;
-  height: 100vh;
-  display: flex;
-  gap: 10%;
-  align-items: center;
-  justify-content: center;
-}
-
-.track-content-section.caliber.mobile{
-  width: 100%;
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: center;
-  justify-content: center;
-}
-
-
-.track-content.caliber{
-  width: 100%;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 100px;
-  background: radial-gradient(
-    circle at bottom,
-     rgb(141, 141, 141) 20%, 
-     rgb(0, 0, 0) 95%
-  );
-}
-
-.video-div{
+.video-div {
   position: relative;
-}
-
-.last-sec-item.caliber:hover{
-  background-color: rgb(158, 158, 158);
+  will-change: transform, opacity;
 }

@@ -1,98 +1,87 @@
-import { useInView, useScroll, useSpring, useTransform , motion} from "framer-motion";
-import { useEffect, useRef } from "react";
-import { useViewport } from "../../hooks/ViewPort";
-import { PhoneSvg } from "../phoneOutline";
+import { useScroll, useSpring, useTransform, motion } from 'framer-motion';
+import { useRef } from 'react';
+import { useViewport } from '../../hooks/ViewPort';
+import { PhoneSvg } from '../phoneOutline';
+import { SmartVideo } from '../SmartVideo';
+import { useSettledPlayback } from '../../hooks/useSettledPlayback';
 
-export const BlogPostSec = ({videoSrc, text, subText ,videoOnLeft}: {videoSrc: string, text: string, videoOnLeft: Boolean, subText: string})=> {
+export const BlogPostSec = ({
+  videoSrc,
+  eyebrow,
+  title,
+  description,
+  slideFromLeft,
+}: {
+  videoSrc: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  slideFromLeft: boolean;
+}) => {
+  const { isMobile } = useViewport();
+  const containerRef = useRef<HTMLDivElement>(null);
 
-    const {isMobile} = useViewport();
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start end', 'end start'],
+  });
 
-    const containerRef = useRef<HTMLDivElement>(null);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
-    const videoRef = useRef<HTMLVideoElement>(null);
-    const isInView = useInView(containerRef, { amount: 0.5 });
+  const { shouldLoad, isPlaying } = useSettledPlayback(containerRef, smoothProgress, {
+    minSettledProgress: 0.36,
+    settleDelayMs: 160,
+  });
 
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start end", "end start"]
-    }); 
+  const videoScale = useTransform(smoothProgress, [0.14, 0.38], [0.9, 1]);
+  const copyY = useTransform(smoothProgress, [0.05, 0.42], [-42, 0]);
+  const videoY = useTransform(smoothProgress, [0.05, 0.42], [48, 0]);
+  const videoX = useTransform(
+    smoothProgress,
+    [0.05, 0.42],
+    [slideFromLeft ? -56 : 56, 0]
+  );
+  const opacity = useTransform(smoothProgress, [0.05, 0.34], [0, 1]);
 
-    
+  return (
+    <div ref={containerRef} className="blogpost-beat">
+      <motion.div style={{ y: copyY, opacity }} className="flagship-copy blogpost-copy">
+        <span className="flagship-eyebrow">{eyebrow}</span>
+        <h2>{title}</h2>
+        <p>{description}</p>
+      </motion.div>
 
-    const springConfig = { stiffness: 100, damping: 30, restDelta: 0.001 };
-
-    const videoScale = useSpring(
-        useTransform(scrollYProgress, [0.2, 0.3], [0.8, 1]), 
-        springConfig
-    );
-
-    // Text fly-in: Start earlier, finish by the time video is scaled
-    const leftX = useSpring(
-        useTransform(scrollYProgress, [0, 0.4], [-250, -20]), 
-        springConfig
-    );
-    const rightX = useSpring(
-        useTransform(scrollYProgress, [0, 0.4], [250, 20]), 
-        springConfig
-    );
-    
-    const opacity = useTransform(scrollYProgress, [0, 0.4], [0, 1]);
-
-    useEffect(() => {
-        if (!videoRef.current) return;
-
-        if (isInView) {
-            videoRef.current.play();
-        } else {
-            videoRef.current.pause();
-            // Optional: videoRef.current.currentTime = 0; // Resets to start when scrolled away
-        }
-    }, [isInView]);    
-    
-
-    return (
-        <div ref={containerRef} className="track-content-section-desktop">
-        {
-            isMobile ?
-            <>
-                <motion.div style={{ x: leftX, opacity: opacity }} className="text-top-left mobile">
-                    <h3>{text}</h3>
-                    <h5>{subText}</h5>
-                </motion.div>
-
-                <motion.div style={{ y: rightX, opacity: opacity, scale: videoScale }} className="video-div video-right mobile">
-                    <video ref={videoRef} className='phone-video' width="354" src={videoSrc} autoPlay loop muted playsInline />
-                    <PhoneSvg color={"silver"} width={380} height={800} />
-                </motion.div>
-            </>
-            :
-            <>
-                {videoOnLeft
-                ?
-                < >
-                    <motion.div style={{ x: leftX, opacity: opacity }} className="text-top-left">
-                        <h3>{text}</h3>
-                        <h5>{subText}</h5>
-                    </motion.div>
-
-                    <motion.div style={{ x: rightX, opacity: opacity, scale: videoScale }} className="video-div video-right">
-                        <video className='desktop-video' width="1200" src={videoSrc} autoPlay loop muted playsInline />
-                    </motion.div>
-                </> 
-                :
-                < >
-                    <motion.div style={{ x: rightX, opacity: opacity }} className="text-bottom-right">
-                        <h3>{text}</h3>
-                        <h5>{subText}</h5>
-                    </motion.div>
-
-                    <motion.div style={{ x: leftX, opacity: opacity, scale: videoScale }} className="video-div video-left">
-                        <video ref={videoRef} className='desktop-video' width="1200" src={videoSrc}  loop muted playsInline />
-                    </motion.div>
-
-                </>}
-            </>
-        }
-        </div>
-    )
-}
+      {isMobile ? (
+        <motion.div
+          style={{ y: videoY, opacity, scale: videoScale }}
+          className="video-div mobile"
+        >
+          <SmartVideo
+            className="phone-video"
+            width="354"
+            src={videoSrc}
+            shouldLoad={shouldLoad}
+            isPlaying={isPlaying}
+          />
+          <PhoneSvg color="silver" width={380} height={800} />
+        </motion.div>
+      ) : (
+        <motion.div
+          style={{ x: videoX, opacity, scale: videoScale }}
+          className="blogpost-video-frame"
+        >
+          <SmartVideo
+            className="desktop-video"
+            src={videoSrc}
+            shouldLoad={shouldLoad}
+            isPlaying={isPlaying}
+          />
+        </motion.div>
+      )}
+    </div>
+  );
+};

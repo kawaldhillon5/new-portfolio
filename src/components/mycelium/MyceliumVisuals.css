@@ -1,0 +1,712 @@
+.myc-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 22px;
+  background: rgba(15, 15, 19, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  color: #f4f4f5;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.myc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  min-width: 0;
+}
+
+.myc-dots {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.myc-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  display: block;
+}
+
+.myc-title {
+  flex: 1;
+  min-width: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #a1a1aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.myc-pill-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.myc-pill-badge.accent {
+  background: rgba(129, 140, 248, 0.18);
+  border-color: rgba(129, 140, 248, 0.4);
+  color: #c7d2fe;
+}
+
+.myc-pill-badge.green {
+  background: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+}
+
+/* Beat 1: Clean Functions-as-a-File Directory Layout */
+.myc-faaf-tree {
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  background: rgba(0, 0, 0, 0.24);
+}
+
+.myc-tree-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  color: #d4d4d8;
+  line-height: 1.45;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-right: 8px;
+  border-radius: 7px;
+}
+
+.myc-tree-row.root {
+  color: #ffffff;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.myc-tree-row.folder {
+  color: #a1a1aa;
+  font-weight: 600;
+}
+
+.myc-tree-row.ghost {
+  color: #c7d2fe;
+  font-style: italic;
+}
+
+.myc-tree-row.type {
+  color: #fbbf24;
+}
+
+.myc-tree-name {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.myc-tree-note {
+  margin-left: auto;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-style: normal;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #a1a1aa;
+  white-space: nowrap;
+}
+
+.myc-tree-note.root {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 700;
+}
+
+.myc-tree-note.ghost {
+  background: rgba(129, 140, 248, 0.2);
+  color: #c7d2fe;
+}
+
+.myc-tree-note.type {
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24;
+}
+
+.myc-tree-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.myc-tree-row.root .myc-tree-dot {
+  background: #ffffff;
+}
+
+.myc-tree-row.ghost .myc-tree-dot {
+  background: transparent;
+  border: 1px dashed #818cf8;
+}
+
+.myc-tree-row.type .myc-tree-dot {
+  background: #fbbf24;
+}
+
+.myc-metrics-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.myc-metric {
+  padding: 13px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.myc-metric:first-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.myc-metric strong {
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.myc-metric span {
+  font-size: 0.76rem;
+  color: #a1a1aa;
+}
+
+/* Beat 2: 2-Panel Automated Call-Following + Live Graph */
+.myc-nav-split {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.92fr) minmax(0, 1.18fr);
+  height: 310px;
+}
+
+.myc-nav-left {
+  padding: 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.myc-nav-right {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.myc-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 36px;
+}
+
+.myc-panel-head.row-head {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 22px;
+}
+
+.myc-panel-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #818cf8;
+}
+
+.myc-panel-tag.preview {
+  color: #34d399;
+}
+
+.myc-panel-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  color: #ffffff;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.myc-graph-focus-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: #c7d2fe;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.myc-nav-graph-svg {
+  width: 100%;
+  height: 248px;
+  display: block;
+}
+
+.b2-edge {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1.5;
+  transition: stroke 240ms ease, stroke-width 240ms ease, opacity 240ms ease;
+}
+
+.b2-edge.reference { stroke-dasharray: 4 4; }
+.b2-edge.type { stroke-dasharray: 2 3; }
+.b2-edge.dim { opacity: 0.16; }
+.b2-edge.out { stroke: rgba(129, 140, 248, 0.65); stroke-width: 1.8; }
+.b2-edge.focus { stroke: #34d399; stroke-width: 2.6; }
+
+.b2-node {
+  transition: opacity 240ms ease;
+}
+
+.b2-node.dim { opacity: 0.24; }
+
+.b2-node rect {
+  fill: rgba(24, 24, 30, 0.96);
+  stroke: rgba(255, 255, 255, 0.22);
+  stroke-width: 1.2;
+  transition: fill 220ms ease, stroke 220ms ease, stroke-width 220ms ease;
+}
+
+.b2-node text {
+  fill: #e4e4e7;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.b2-node.ghost rect { stroke-dasharray: 4 3; stroke: rgba(255, 255, 255, 0.35); }
+.b2-node.type rect { stroke: rgba(251, 191, 36, 0.6); }
+.b2-node.out rect { fill: rgba(129, 140, 248, 0.14); stroke: rgba(129, 140, 248, 0.7); }
+.b2-node.target rect { fill: rgba(52, 211, 153, 0.22); stroke: #34d399; stroke-width: 2; }
+.b2-node.target text { fill: #ffffff; font-weight: 700; }
+.b2-node.source rect { fill: #ffffff; stroke: #ffffff; stroke-width: 2; }
+.b2-node.source text { fill: #000000; font-weight: 800; }
+
+.myc-call-list-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  color: #71717a;
+  margin-top: 2px;
+}
+
+.myc-call-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.myc-call-item {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: #a1a1aa;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+
+.myc-call-item.selected {
+  color: #ffffff;
+  font-weight: 600;
+  background: rgba(129, 140, 248, 0.18);
+  border-color: rgba(129, 140, 248, 0.55);
+}
+
+.myc-call-arrow {
+  color: #818cf8;
+  flex-shrink: 0;
+}
+
+.myc-call-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.myc-call-line {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: #71717a;
+}
+
+.myc-call-item.selected .myc-call-line {
+  color: #c7d2fe;
+}
+
+.myc-code-line {
+  display: flex;
+  gap: 12px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.myc-code-line.highlighted {
+  background: rgba(129, 140, 248, 0.2);
+  box-shadow: inset 2px 0 0 #818cf8;
+}
+
+.myc-ln {
+  width: 18px;
+  text-align: right;
+  color: #52525b;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.myc-code-text {
+  white-space: pre;
+  color: #e4e4e7;
+}
+
+.tok-kw { color: #c084fc; font-weight: 600; }
+.tok-type { color: #fbbf24; }
+.tok-string { color: #6ee7b7; }
+.tok-doc { color: #94a3b8; font-style: italic; }
+.tok-comment { color: #71717a; font-style: italic; }
+
+.myc-nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 12px;
+  height: 48px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+  overflow: hidden;
+}
+
+.myc-keycaps {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.myc-keycap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.1);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #d4d4d8;
+  transition: transform 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.myc-keycap small {
+  font-weight: 500;
+  font-size: 0.68rem;
+  color: #a1a1aa;
+}
+
+.myc-keycap.pressed {
+  transform: translateY(2px) scale(0.96);
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.55);
+}
+
+.myc-keycap.enter.pressed {
+  background: #34d399;
+  border-color: #34d399;
+  color: #000000;
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.65);
+}
+
+.myc-keycap.pressed small {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.myc-nav-caption {
+  min-width: 0;
+  font-size: 0.76rem;
+  color: #a1a1aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: right;
+}
+
+/* Beat 3: Verified Refactoring Pipeline */
+.myc-refactor-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.myc-ref-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 260ms ease, background-color 260ms ease, transform 260ms ease;
+}
+
+.myc-ref-step.active {
+  background: rgba(129, 140, 248, 0.1);
+  border-color: rgba(129, 140, 248, 0.5);
+  transform: translateX(4px);
+}
+
+.myc-step-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e4e4e7;
+  flex-shrink: 0;
+  transition: background-color 240ms ease, color 240ms ease;
+}
+
+.myc-ref-step.active .myc-step-num {
+  background: #ffffff;
+  color: #000000;
+}
+
+.myc-step-content {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.myc-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.myc-step-head h4 {
+  margin: 0;
+  font-size: 0.94rem;
+  color: #ffffff;
+}
+
+.myc-step-head code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #6ee7b7;
+}
+
+.myc-step-content p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #a1a1aa;
+}
+
+.myc-lang-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.myc-lang-chip {
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.myc-lang-chip:last-child {
+  border-right: none;
+}
+
+.myc-lang-chip strong {
+  font-size: 0.82rem;
+  color: #ffffff;
+}
+
+.myc-lang-chip span {
+  font-size: 0.69rem;
+  color: #a1a1aa;
+}
+
+@media (max-width: 720px) {
+  .myc-nav-split,
+  .myc-metrics-bar {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .myc-nav-left,
+  .myc-metric:first-child {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .myc-nav-graph-svg {
+    height: auto;
+  }
+
+  .myc-lang-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .myc-topbar {
+    padding: 11px 12px;
+    gap: 8px;
+  }
+
+  .myc-dots {
+    display: none;
+  }
+
+  .myc-title {
+    font-size: 0.72rem;
+  }
+
+  .myc-pill-badge {
+    font-size: 0.64rem;
+    padding: 3px 8px;
+  }
+
+  /* Beat 1: compact file tree without right-hand note pills on phones */
+  .myc-faaf-tree {
+    padding: 12px 10px;
+    gap: 5px;
+  }
+
+  .myc-tree-row {
+    font-size: 0.74rem;
+    gap: 7px;
+  }
+
+  .myc-tree-note {
+    display: none;
+  }
+
+  .myc-metric {
+    padding: 11px 14px;
+  }
+
+  /* Beat 2: compact keycaps & non-overflowing footer on phones */
+  .myc-nav-left,
+  .myc-nav-right {
+    padding: 12px;
+  }
+
+  .myc-nav-footer {
+    height: auto;
+    min-height: 44px;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .myc-keycaps {
+    gap: 5px;
+  }
+
+  .myc-keycap {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+
+  .myc-keycap small {
+    display: none;
+  }
+
+  .myc-nav-caption {
+    font-size: 0.72rem;
+  }
+
+  /* Beat 3: tighter refactor steps on phones */
+  .myc-refactor-body {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .myc-ref-step {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .myc-ref-step.active {
+    transform: none;
+  }
+
+  .myc-step-head h4 {
+    font-size: 0.88rem;
+  }
+
+  .myc-step-head code {
+    font-size: 0.66rem;
+    padding: 2px 6px;
+  }
+
+  .myc-step-content p {
+    font-size: 0.78rem;
+  }
+}

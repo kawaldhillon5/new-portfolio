@@ -1,25 +1,25 @@
-import ReactLenis from 'lenis/react'
-import './App.css'
-import CaliberTrack from './components/Caliber'
-import { BlogPost } from './components/BlogPost'
-import { TicTacToe } from './components/TicTacToe'
-import { ExtraProjects } from './components/ExtraProjects'
-import { Title } from './components/Title'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import ReactLenis from 'lenis/react';
+import './App.css';
+import { ScrollToTop } from './components/ScrollToTop';
+import { HomePage } from './pages/HomePage';
+import { ProjectDetailPage } from './pages/ProjectDetailPage';
+import { OtherProjectsPage } from './pages/OtherProjectsPage';
 
 function App() {
-
-
-  const springConfig = { stiffness: 200, damping: 30, restDelta: 0.001 };
-
   return (
-    <ReactLenis root>
-        <Title springConfig={springConfig} />
-        <CaliberTrack springConfig={springConfig} />
-        <BlogPost springConfig={springConfig} />
-        <TicTacToe springConfig={springConfig} />
-        <ExtraProjects springConfig={springConfig} />
-    </ReactLenis>
-  )
+    <BrowserRouter>
+      <ReactLenis root>
+        <ScrollToTop />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<OtherProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </ReactLenis>
+    </BrowserRouter>
+  );
 }
 
-export default App
+export default App;

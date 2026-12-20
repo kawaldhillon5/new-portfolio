@@ -1,63 +1,66 @@
-import { useScroll, useSpring, useTransform, motion, type SpringOptions } from "framer-motion";
-import { useRef } from "react";
+import './TicTacTie.css';
+import { TicTacToeSec } from './tictactoe/TicTacToeSec';
+import { SectionHeader } from './SectionHeader';
 
-import "./TicTacTie.css";
-import { TicTacToeSec } from "./tictactoe/TicTacToeSec";
+import videoSrc1 from '../assets/visuals/edge_1.mp4';
+import videoSrc2 from '../assets/visuals/chrome_1.mp4';
+import videoSrc3 from '../assets/visuals/edge_2.mp4';
+import videoSrc4 from '../assets/visuals/chrome_2.mp4';
 
-import videoSrc1 from "../assets/visuals/edge_1.mp4";
-import videoSrc2 from "../assets/visuals/chrome_1.mp4";
-import videoSrc3 from "../assets/visuals/edge_2.mp4";
-import videoSrc4 from "../assets/visuals/chrome_2.mp4";
-import { ProjectLastSec } from "./ProjectLastSec";
-import { useViewport } from "../hooks/ViewPort";
+const TECH_PILLS = ['React', 'TypeScript', 'Vite', 'Node.js', 'Socket.IO', 'SQLite'];
 
-export const TicTacToe = ({springConfig}:{springConfig: SpringOptions})=>{
+export const TicTacToe = () => {
+  return (
+    <section className="hero-track">
+      <SectionHeader
+        title="TIC TAC TOE"
+        href="https://tic-tac-toe-kdhillon.netlify.app/"
+        showAmbient
+        subtext="Real-Time Online Multiplayer Game"
+      />
+      <div className="track-content tictactoe">
+        <div className="section-ambient-grid" aria-hidden="true" />
 
-    const {isMobile} = useViewport();
-    
+        <TicTacToeSec
+          videosOnRight={true}
+          videoSrc1={videoSrc1}
+          videoSrc2={videoSrc2}
+          eyebrow="01 · Live Multiplayer"
+          title="Real-Time Move Sync"
+          description="Bi-directional Socket.IO event streaming keeps both players' boards locked in step turn by turn across separate browsers."
+        />
 
-    const containerRef = useRef<HTMLDivElement>(null);
+        <TicTacToeSec
+          videosOnRight={false}
+          videoSrc1={videoSrc3}
+          videoSrc2={videoSrc4}
+          eyebrow="02 · Session Persistence"
+          title="Reconnect Without Losing The Match"
+          description="Server-backed SQLite state rehydrates active rooms and scores cleanly across refreshes and temporary disconnects."
+        />
 
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start start", "end end"]
-    });
+        <div className="flagship-tech-strip">
+          <div className="flagship-tech-label">Core Stack</div>
+          <div className="flagship-tech-pills">
+            {TECH_PILLS.map((tech) => (
+              <span key={tech} className="flagship-tech-pill">
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
 
-    
-    const techStack: {name:string, link: string}[] = [
-        {name:"React", link:"https://react.dev/"}, 
-        {name: "Typescript", link: "https://www.typescriptlang.org/"}, 
-        {name: "Vite", link: "https://vite.dev/"}, 
-        {name: "SQLite", link:"https://www.postgresql.org/"}, 
-        {name: "NodeJS", link: "https://www.python.org/"}, 
-        {name: "Socket.IO", link: "https://fastapi.tiangolo.com/"}
-    ]
-
-    const scale = !isMobile ? useSpring(useTransform(scrollYProgress, [0.1, 0.2], [1, 0.2]), springConfig) : useSpring(useTransform(scrollYProgress, [0.1, 0.2], [1, 0.5]), springConfig);
-    const y = useTransform(scrollYProgress, [0, 0.2], ["0vh", "-45vh"]);
-    const x = !isMobile ? useSpring(useTransform(scrollYProgress, [0.1, 0.2], ["0vh", "37vw"]), springConfig) :  useSpring(useTransform(scrollYProgress, [0.1, 0.2], ["0vh", "30vw"]), springConfig);
-    const subtextOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0]);
-    return (
-        <section ref={containerRef} className="hero-track">
-            <div className="sticky-container">
-                <motion.div 
-                className="hero-content"
-                style={{ scale, y, x }}
-                >
-                <h1 className="hero-name"><a href="https://tic-tac-toe-kdhillon.netlify.app/" target='_blank'>TIC TAC TOE</a></h1>
-                <motion.p 
-                    className="hero-subtext"
-                    style={{ opacity: subtextOpacity }}
-                >
-                    Simple Classic Online Game
-                </motion.p>
-                </motion.div>
-            </div>
-            <div className='track-content tictactoe' >
-                <TicTacToeSec videoOnLeft={true} videoSrc1={videoSrc1} videoSrc2={videoSrc2} text="Synchronous Play" subText="Bi-directional Event Streaming"  />
-                <TicTacToeSec videoOnLeft={false} videoSrc1={videoSrc3} videoSrc2={videoSrc4} text="Resilient Sessions" subText="State Rehydration Logic"  />
-                <ProjectLastSec techStack={techStack} projectName="tictactoe" />
-            </div>
-        </section>
+        <div className="section-cta-bar">
+          <a
+            href="https://tic-tac-toe-kdhillon.netlify.app/"
+            target="_blank"
+            rel="noreferrer"
+            className="cta-pill primary"
+          >
+            Play Live Online ↗
+          </a>
+        </div>
+      </div>
+    </section>
   );
-}
+};

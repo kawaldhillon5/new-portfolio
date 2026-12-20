@@ -1,83 +1,148 @@
-import { useScroll, useSpring, useTransform, motion, type SpringOptions } from "framer-motion";
-import { useRef } from "react";
+import { useScroll, useSpring, useTransform, motion, type SpringOptions } from 'framer-motion';
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import * as AllIcons from './svgs';
 
-import "./ExtraProjects.css"
-import { useViewport } from "../hooks/ViewPort";
+import './ExtraProjects.css';
+import { SectionHeader } from './SectionHeader';
 
-export const ExtraProjects = ({springConfig}:{springConfig: SpringOptions}) =>{
+interface ExtraProjectItem {
+  name: string;
+  link: string;
+  iconName: string;
+  kind: 'Live App' | 'GitHub Repo';
+  summary: string;
+  tags: string[];
+}
 
-    const {isMobile} = useViewport();
+const EXTRA_PROJECTS: ExtraProjectItem[] = [
+  {
+    name: 'Classic Snake Game',
+    iconName: 'Snake',
+    kind: 'Live App',
+    summary: 'Browser-based arcade Snake built with responsive keyboard controls and score tracking.',
+    tags: ['React', 'Game Loop'],
+    link: 'https://react-snake-kawal.netlify.app/',
+  },
+  {
+    name: 'Messaging App API',
+    iconName: 'Message',
+    kind: 'GitHub Repo',
+    summary: 'Backend messaging service with authenticated user threads, conversations, and REST endpoints.',
+    tags: ['Node.js', 'Express', 'REST API'],
+    link: 'https://github.com/kawaldhillon5/messaging-app-api',
+  },
+  {
+    name: 'Merchandise Store',
+    iconName: 'Cloth',
+    kind: 'GitHub Repo',
+    summary: 'Interactive e-commerce storefront prototype with product catalog browsing and cart state.',
+    tags: ['React', 'State Mgmt'],
+    link: 'https://github.com/kawaldhillon5/My-Store',
+  },
+  {
+    name: 'Weather Dashboard',
+    iconName: 'Weather',
+    kind: 'Live App',
+    summary: 'City search and live weather forecast dashboard fetching dynamic external API data.',
+    tags: ['JavaScript', 'Weather API'],
+    link: 'https://kawaldhillon5.github.io/TOP_Weather/',
+  },
+  {
+    name: 'ToDo List Manager',
+    iconName: 'ToDo',
+    kind: 'Live App',
+    summary: 'Project-grouped task organizer with priorities, due dates, and persistent local storage.',
+    tags: ['JavaScript', 'LocalStorage'],
+    link: 'https://kawaldhillon5.github.io/TOP_Todo_list/',
+  },
+];
 
-    const containerRef = useRef<HTMLDivElement>(null);
+export const ExtraProjects = ({ springConfig }: { springConfig?: SpringOptions }) => {
+  const gridRef = useRef<HTMLDivElement>(null);
 
-    const { scrollYProgress } = useScroll({
-        target: containerRef,
-        offset: ["start start", "end end"]
-    });
+  const { scrollYProgress } = useScroll({
+    target: gridRef,
+    offset: ['start end', 'center center'],
+  });
 
-    const scale = !isMobile ? useSpring(useTransform(scrollYProgress, [0.1, 0.2], [1, 0.2]), springConfig) : useSpring(useTransform(scrollYProgress, [0.1, 0.2], [1, 0.5]), springConfig);
-    const ListScale = useSpring(useTransform(scrollYProgress, [0.1, 0.4], [0.5, 1]), springConfig);
-    const y = useTransform(scrollYProgress, [0, 0.2], ["0vh", "-45vh"]);
-    const x = !isMobile ? useSpring(useTransform(scrollYProgress, [0.1, 0.2], ["0vh", "37vw"]), springConfig) :  useSpring(useTransform(scrollYProgress, [0.1, 0.2], ["0vh", "23vw"]), springConfig);
+  const smooth = useSpring(
+    scrollYProgress,
+    springConfig ?? { stiffness: 120, damping: 28, restDelta: 0.001 }
+  );
 
-    const projects : {name: string, link: string, iconName: string}[] = [
-        {   
-            name: "Classic Snake Game",
-            iconName: "Snake",
-            link: "https://react-snake-kawal.netlify.app/",
-        },
-        {   
-            name: "Messaging App",
-            iconName: "Message",
-            link: "https://github.com/kawaldhillon5/messaging-app-api",
-        },
-        {   
-            name: "Merchandise Store",
-            iconName: "Cloth",
-            link: "https://github.com/kawaldhillon5/My-Store",
-        },
-        {   
-            name: "Weather Site",
-            iconName: "Weather",
-            link: "https://kawaldhillon5.github.io/TOP_Weather/",
-        },
-        {   
-            name: "ToDo List",
-            iconName: "ToDo",
-            link: "https://kawaldhillon5.github.io/TOP_Todo_list/",
-        },
-    ]
+  const gridScale = useTransform(smooth, [0, 1], [0.94, 1]);
+  const gridY = useTransform(smooth, [0, 1], [40, 0]);
+  const gridOpacity = useTransform(smooth, [0, 0.7], [0, 1]);
 
-    return (
-        <section ref={containerRef} className=" hero-track extra-projects-div">
-            <div className="sticky-container">
-                <motion.div 
-                    className="hero-content"
-                    style={{ scale, y, x }}
+  return (
+    <section className="hero-track extra-projects-div">
+      <SectionHeader
+        title="EXTRA PROJECTS"
+        href="https://github.com/kawaldhillon5"
+        showAmbient
+        subtext="Earlier Interactive Builds & Practice Repositories"
+      />
+      <div className="track-content extra-projects">
+        <div className="section-ambient-grid" aria-hidden="true" />
+
+        <div ref={gridRef} className="extra-projects-container">
+          <motion.div
+            style={{ scale: gridScale, y: gridY, opacity: gridOpacity }}
+            className="extra-projects-grid"
+          >
+            {EXTRA_PROJECTS.map((item) => {
+              const iconComponentName = `${item.iconName.replace(/[\s.]+/g, '')}Icon`;
+              const IconComponent =
+                (AllIcons as Record<string, React.ComponentType<{ size?: number }>>)[
+                  iconComponentName
+                ] || AllIcons.DefaultIcon;
+
+              return (
+                <a
+                  key={item.name}
+                  className="extra-project-card"
+                  href={item.link}
+                  target="_blank"
+                  rel="noreferrer"
                 >
-                    <h1 className="hero-name"><a href="https://github.com/kawaldhillon5" target='_blank'>EXTRA PROJECTS</a></h1>
-                </motion.div>
-            </div>
-            <div  className="track-content extra-projects">
-                <motion.div style={{ scale:ListScale}} className={`extra-projects-list ${isMobile && "mobile"}`}>
-                    {
-                        projects.map(item =>(
-                            <ListItem name={item.name} link={item.link} icon={item.iconName}/>
-                        ))
-                    }
-                </motion.div>
-            </div>
-        </section>
-    )
-}
+                  <div className="extra-card-top">
+                    <span className="extra-card-icon">
+                      <IconComponent size={26} />
+                    </span>
+                    <span className="extra-card-kind">
+                      {item.kind} ↗
+                    </span>
+                  </div>
 
-const ListItem = (item:{name:string, link:string, icon:string})=>{
-    
-    const iconComponentName = `${item.icon.replace(/[\s.]+/g, '')}Icon`;
-    const IconComponent = (AllIcons as any)[iconComponentName] || AllIcons.DefaultIcon;
+                  <h3>{item.name}</h3>
+                  <p>{item.summary}</p>
 
-    return (
-        <a className="extra-projects-list-item" href={item.link} target="_blank"><IconComponent size={150} />{item.name}</a>
-    )
-}
+                  <div className="extra-card-tags">
+                    {item.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
+                  </div>
+                </a>
+              );
+            })}
+          </motion.div>
+
+          <div className="section-cta-bar">
+            <Link to="/" className="cta-pill primary">
+              ← Back to Main Portfolio
+            </Link>
+            <a
+              href="https://github.com/kawaldhillon5"
+              target="_blank"
+              rel="noreferrer"
+              className="cta-pill ghost"
+            >
+              View All on GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};

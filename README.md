@@ -1,73 +1,45 @@
-# React + TypeScript + Vite
+# Kawal Dhillon · Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal software engineering portfolio built with React, TypeScript, Vite, Framer Motion, and Lenis.
 
-Currently, two official plugins are available:
+## Structure & Routes
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **`/` — Main Showcase**
+  - **Hero & Technical Background** — Scroll-linked header docking into a floating navigation pill, quote, and core technical stack.
+  - **Mycelium** — Graph-native, Functions-as-a-File IDE & engine paired with AMAR, showcased through automated micro-animations (atomic layout, call-following navigation + live graph, verified refactoring).
+  - **PC Control** — 4-tier ESP32 remote Wake-on-LAN & real-time Linux hardware telemetry suite, showcased with live packet-flow, telemetry, and reliability micro-animations.
+  - **CaliberTrack** — Production mobile-first workout tracker (React + TypeScript + FastAPI + PostgreSQL) with mobile video walkthroughs.
+- **`/projects/:slug` — Engineering Case Studies**
+  - `/projects/mycelium` — Interactive 3-column Mycelium IDE prototype synchronized with a live clickable call graph, plus architecture & design tradeoffs.
+  - `/projects/pc-control` — Animated star-topology architecture (Railway WebSocket bridge hub connecting the React client, ESP32, and Linux systemd daemon) with a compact mobile diagram and engineering tradeoffs.
+  - `/projects/calibertrack` — System architecture, engineering decisions, and live production launch card with demo credentials.
+- **`/projects` — Other Projects Archive**
+  - Houses **BlogPost**, **TicTacToe** (Socket.IO real-time multiplayer), and **Extra Projects**.
 
-## React Compiler
+## Highlights
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Scroll-Driven Header Docking** — Reusable `SectionHeader` transitions from full-viewport dark framing into a corner-docked inverted pill with curved-arc motion and `ResizeObserver`-based centering.
+- **Smooth Performance** — Compressed H.264 showcase videos paired with `useSettledPlayback` / `SmartVideo` so videos pause on their first frame while scrolling or scaling and play once motion settles.
+- **Route Flow & Scroll Memory** — `ScrollToTop` preserves homepage scroll position when returning from project case studies and supports hash deep-links (e.g. `/projects/calibertrack#try-live`).
+- **SPA Deployment Ready** — Includes `public/_redirects` (Netlify / Cloudflare Pages) and `vercel.json` (Vercel) so client-side routes never 404 on refresh.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Core**: React 19, TypeScript, Vite
+- **Routing & Motion**: React Router v7, Framer Motion, Lenis
+- **Styling**: Custom CSS, Montserrat & Inter typography
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Local Development
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Lint & Production Build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run lint
+npm run build
+npm run preview
 ```
